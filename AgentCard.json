@@ -1,0 +1,64 @@
+{
+  "protocolVersion": "0.2.9",
+  "name": "brief-crew-diagrid",
+  "description": "Writes a short research brief on any topic in seven durable steps, run by a CrewAI crew: plans a web search, runs it, shortlists three sources and asks you which one to read in full, reads it, writes the brief, adds it to a Relate (Neo4j) graph file kept in your workspace (briefs/brief-crew/graph.rl) and saves the brief there as markdown. Each step costs 2 of the job's 14 credits and the reply ends with the credit ledger, so a step that ran twice shows up at once. Built to test durable execution with Diagrid Catalyst: kill the agent mid-job and it resumes without repeating finished steps.",
+  "url": "http://localhost:8000/",
+  "agentFramework": "crewai",
+  "preferredTransport": "JSONRPC",
+  "provider": {
+    "organization": "Nasiko",
+    "url": "https://nasiko.io"
+  },
+  "version": "1.1.0",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "chat_agent": true,
+    "extensions": [
+      {
+        "uri": "urn:nasiko:a2a:resumable-tasks:v1",
+        "description": "Finishes a task interrupted by a restart when asked with GetTask",
+        "required": false
+      }
+    ]
+  },
+  "securitySchemes": {},
+  "security": [],
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "research-brief",
+      "name": "Research brief",
+      "description": "A sourced brief on one topic: search, a human choice of source, the brief, a graph entry in briefs/brief-crew/graph.rl and a markdown file in the workspace, with a per-step credit ledger.",
+      "tags": [
+        "research",
+        "brief",
+        "web search",
+        "knowledge graph",
+        "relate",
+        "neo4j",
+        "durable",
+        "diagrid",
+        "crewai"
+      ],
+      "examples": [
+        "Brief me on the latest Nvidia AI chip announcements.",
+        "What changed in the EU AI Act this month?",
+        "Research brief: Dapr workflows in production."
+      ],
+      "inputModes": [
+        "text/plain"
+      ],
+      "outputModes": [
+        "text/plain"
+      ]
+    }
+  ],
+  "supportsAuthenticatedExtendedCard": false
+}
